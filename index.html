@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ya te vas, 2026</title>
+<meta name="claude:search" content="Carta de despedida al 2026 que se escribe sola, letra por letra, con letra blanca, delgada y monoespaciada, centrada sobre fondo negro con grano. Algunas palabras tienen un color sutil: al tocarlas o pasar el cursor aparece la canción y el álbum de Nsqk al que hacen referencia. Post de fin de año, carta animada, máquina de escribir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300&display=swap" rel="stylesheet">
+<style>
+/* Colores sacados de las portadas, aclarados para leerse sobre negro */
+:root{--mosca:#7f9dff;--atp:#ff9150;--roy:#e6bfa3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:#000;color:#efece6;color-scheme:dark;
+  font:300 clamp(17px,2.1vw,21px)/1.75 "IBM Plex Mono","Courier New",monospace;overflow-x:clip}
+main{text-align:center;max-width:36em;margin:0 auto;padding:clamp(56px,13vh,130px) 24px 130px}
+p{margin:0 0 1.25em;text-wrap:pretty}
+p:first-child{font-size:1.5em;line-height:1.35}
+
+/* Grano: ruido gaussiano generado en el script */
+#grano{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+#grano::before{content:"";position:absolute;inset:-180px;background:var(--ruido);background-size:180px;animation:grano .9s steps(1) infinite}
+@keyframes grano{0%{transform:none}17%{transform:translate(-70px,40px)}34%{transform:translate(50px,-90px)}51%{transform:translate(-120px,-30px)}68%{transform:translate(90px,110px)}85%{transform:translate(-30px,-140px)}}
+
+/* Letras */
+.c{opacity:0}
+.c.v{opacity:1}
+/* Puntero: sigue a la última letra y al final se queda parpadeando */
+.c.now{position:relative}
+.c.now::after{content:"";position:absolute;left:calc(100% + 2px);top:50%;width:.5em;height:1.15em;margin-top:-.6em;background:#efece6}
+.c.fin::after{animation:parpadeo 1.06s steps(1) infinite}
+@keyframes parpadeo{0%{opacity:1}50%{opacity:0}}
+
+/* Referencias */
+.ref{--k:var(--mosca);cursor:pointer;border-radius:4px;outline-offset:4px;-webkit-tap-highlight-color:transparent;
+  color:color-mix(in srgb,var(--k) 62%,#efece6);transition:color .25s,text-shadow .25s}
+.ref[data-a=atp]{--k:var(--atp)}
+.ref[data-a=roy]{--k:var(--roy)}
+.ref:focus-visible{outline:1px solid var(--k)}
+.ref.on{color:var(--k);text-shadow:0 0 18px var(--k)}
+
+/* Etiqueta de la canción */
+#tip{position:absolute;left:0;top:0;z-index:2;max-width:calc(100vw - 32px);padding:9px 15px 10px;border-radius:10px;
+  background:#131313;border:1px solid var(--k);font-size:17px;line-height:1.45;pointer-events:none;
+  opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
+#tip.on{opacity:1;visibility:visible}
+#tip b{display:block;font-weight:300;color:var(--k)}
+#tip span{font-size:14px;color:#b5b1aa}
+
+/* Pantalla de inicio: el navegador pide un toque antes de dejar sonar música */
+#inicio{position:fixed;inset:0;z-index:3;width:100%;border:0;background:none;color:#efece6;font:inherit;cursor:pointer}
+#inicio::after{content:"";display:inline-block;width:.5em;height:1.15em;margin-left:4px;vertical-align:-.2em;background:#efece6;animation:parpadeo 1.06s steps(1) infinite}
+#inicio:focus-visible{outline:1px solid #efece6;outline-offset:-12px}
+/* Botón de la música */
+#pausa{position:fixed;right:16px;bottom:16px;z-index:1;min-height:44px;padding:0 14px;border:1px solid #444;border-radius:10px;background:#0b0b0b;color:#b5b1aa;font:inherit;font-size:14px;cursor:pointer}
+#pausa:hover{color:#efece6;border-color:#777}
+#pausa:focus-visible{outline:1px solid #efece6;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="grano" aria-hidden="true"></div>
+<button id="inicio" type="button">Toca para empezar</button>
+<main>
+<article id="carta">
+<p>Ya te vas, 2026, y qué pinche <span class="ref" data-a="mosca" data-s="Circo">circo</span> fuiste.</p>
+<p>Me trajiste <span class="ref" data-a="mosca" data-s="Mil Problemas">mil problemas</span> y semanas enteras buscando la puerta. Me sentí <span class="ref" data-a="mosca" data-s="Atrapado y Libre">atrapado y libre</span>, a veces el mismo día. Me pusiste los pies en la tierra a puro chingadazo, pero también me diste noches en las que pensé: quiero <span class="ref" data-a="mosca" data-s="Estar Así Siempre">estar así siempre</span>.</p>
+<p>Quería <span class="ref" data-a="mosca" data-s="SAMSA">llegar tan alto</span> que a veces ni me reconocí en el espejo. <span class="ref" data-a="roy" data-s="Todo el disco">La cabeza me hizo más ruido</span> que la calle, y aun así me levanté. Algo se acabó y dolió, pero de ahí <span class="ref" data-a="mosca" data-s="Hombre De Bien">salió alguien mejor</span>.</p>
+<p><span class="ref" data-a="roy" data-s="¿En Qué Momento?">¿En qué momento</span> pasó todo? No sé. <span class="ref" data-a="atp" data-s="Tarde o temprano">Tarde o temprano</span> se acomodó el <span class="ref" data-a="atp" data-s="rompecabezas (interludio)">rompecabezas</span>. Me quedan las <span class="ref" data-a="roy" data-s="Ojeras">ojeras</span>, los viajes, un chingo de logros y un chingo de gente chingona. Espero nunca se me olvide (menos una noche de marzo, esa ya se me olvidó sola).</p>
+<p>A los que ya no están tan cerca: <span class="ref" data-a="atp" data-s="Aún Te Pienso">aún les pienso</span>.</p>
+<p>A mis amigos y a mi familia: el <span class="ref" data-a="roy" data-s="Corazón : Classics">corazón</span> es suyo. Y <span class="ref" data-a="roy" data-s="Si En Tu Mente Estuve">si en tu mente estuve</span> aunque sea un ratito este año, gracias.</p>
+<p>2026, <span class="ref" data-a="roy" data-s="Cuando Me Vaya">cuando me vaya</span> no voy a voltear. 2027, tómate <span class="ref" data-a="roy" data-s="El Tiempo Que Necesites">el tiempo que necesites</span>. Aquí te espero.</p>
+</article>
+</main>
+<div id="tip" role="status"></div>
+<audio id="musica" src="src/cancion.mp3" preload="auto" loop></audio>
+<button id="pausa" type="button" hidden>Pausar</button>
+
+<script>
+{
+  const VELOCIDAD = 7; // milisegundos por letra: más bajo = más rápido
+  const PAUSA = {',': 35, '.': 80, ':': 70, '?': 80};
+  const ALBUM = {mosca: 'mosca, 2026', atp: 'ATP, 2024', roy: 'Roy, 2022'};
+
+  const GRANO = 30; // intensidad del ruido: 0 = nada, 60 = muy marcado
+
+  // Ruido gaussiano (Box-Muller) en un mosaico que se repite de fondo
+  {
+    const lado = 256, cv = document.createElement('canvas');
+    cv.width = cv.height = lado;
+    const cx = cv.getContext('2d'), img = cx.createImageData(lado, lado);
+    for (let k = 0; k < img.data.length; k += 4) {
+      const g = Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+      img.data[k] = img.data[k + 1] = img.data[k + 2] = 255;
+      img.data[k + 3] = Math.abs(g) * GRANO;
+    }
+    cx.putImageData(img, 0, 0);
+    document.getElementById('grano').style.setProperty('--ruido', `url(${cv.toDataURL()})`);
+  }
+
+  const carta = document.getElementById('carta');
+  const tip = document.getElementById('tip');
+  const refs = [...carta.querySelectorAll('.ref')];
+  const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // Separa el texto en letras sin cambiar el acomodo de los renglones
+  const textos = [];
+  const walker = document.createTreeWalker(carta, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) if (walker.currentNode.data.trim()) textos.push(walker.currentNode);
+  const letras = [];
+  for (const t of textos) {
+    const caja = document.createDocumentFragment();
+    for (const ch of t.data) {
+      const s = document.createElement('span');
+      s.className = 'c';
+      s.textContent = ch;
+      caja.append(s);
+      letras.push(s);
+    }
+    t.replaceWith(caja);
+  }
+
+  // Momento en que aparece cada letra
+  const tiempos = [];
+  let suma = 0;
+  letras.forEach((l, i) => {
+    tiempos.push(suma);
+    const sig = letras[i + 1];
+    suma += VELOCIDAD * (0.6 + Math.random() * 0.8) + (PAUSA[l.textContent] || 0);
+    if (sig && sig.closest('p') !== l.closest('p')) suma += 160;
+  });
+
+  let i = 0, inicio = 0, cuadro = 0, seguir = true, escribiendo = false;
+
+  function terminar() {
+    cancelAnimationFrame(cuadro);
+    letras.forEach(l => { l.classList.add('v'); l.classList.remove('now'); });
+    letras.at(-1).classList.add('now', 'fin');
+    i = letras.length;
+    escribiendo = false;
+    refs.forEach(r => r.tabIndex = 0);
+  }
+
+  function paso(ahora) {
+    const t = ahora - inicio;
+    const antes = i;
+    while (i < letras.length && tiempos[i] <= t) letras[i++].classList.add('v');
+    if (i > antes) {
+      if (antes) letras[antes - 1].classList.remove('now');
+      const l = letras[i - 1];
+      l.classList.add('now');
+      const falta = l.getBoundingClientRect().bottom - innerHeight * 0.78;
+      if (seguir && falta > 0) scrollBy({top: falta + 60, behavior: 'smooth'});
+    }
+    if (i >= letras.length) return terminar();
+    cuadro = requestAnimationFrame(paso);
+  }
+
+  function empezar() {
+    cancelAnimationFrame(cuadro);
+    ocultar();
+    if (quieto) return terminar();
+    letras.forEach(l => l.classList.remove('v', 'now', 'fin'));
+    refs.forEach(r => r.tabIndex = -1);
+    i = 0;
+    seguir = escribiendo = true;
+    scrollTo(0, 0);
+    inicio = performance.now() + 300;
+    cuadro = requestAnimationFrame(paso);
+  }
+
+  // Etiquetas de las canciones
+  const escrita = r => r.lastElementChild.classList.contains('v');
+
+  function mostrar(r) {
+    if (!escrita(r)) return;
+    refs.forEach(x => x.classList.toggle('on', x === r));
+    const b = document.createElement('b'), s = document.createElement('span');
+    b.textContent = r.dataset.s;
+    s.textContent = 'Nsqk · ' + ALBUM[r.dataset.a];
+    tip.replaceChildren(b, s);
+    tip.style.setProperty('--k', `var(--${r.dataset.a})`);
+    const c = r.getClientRects()[0];
+    const ancho = document.documentElement.clientWidth;
+    const x = Math.max(16, Math.min(c.left + c.width / 2 - tip.offsetWidth / 2, ancho - tip.offsetWidth - 16));
+    const arriba = c.top - tip.offsetHeight - 8;
+    const y = arriba > 8 ? arriba : r.getBoundingClientRect().bottom + 8;
+    tip.style.transform = `translate(${x + scrollX}px,${y + scrollY}px)`;
+    tip.classList.add('on');
+  }
+
+  function ocultar() {
+    refs.forEach(x => x.classList.remove('on'));
+    tip.classList.remove('on');
+  }
+
+  for (const r of refs) {
+    r.setAttribute('role', 'button');
+    r.setAttribute('aria-label', r.textContent + ', canción: ' + r.dataset.s);
+    r.addEventListener('pointerenter', e => e.pointerType === 'mouse' && mostrar(r));
+    r.addEventListener('pointerleave', e => e.pointerType === 'mouse' && ocultar());
+    r.addEventListener('focus', () => r.matches(':focus-visible') && mostrar(r));
+    r.addEventListener('blur', ocultar);
+    r.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mostrar(r); }
+    });
+  }
+
+  document.addEventListener('click', e => {
+    const r = e.target.closest('.ref');
+    if (r && escrita(r)) return mostrar(r);
+    ocultar();
+    if (escribiendo) terminar(); // tocar fuera de una referencia salta al final
+  });
+  addEventListener('keydown', e => e.key === 'Escape' && ocultar());
+  addEventListener('resize', ocultar);
+  for (const ev of ['wheel', 'touchmove']) addEventListener(ev, () => seguir = false, {passive: true});
+
+  // Carga la tipografía mientras se ve la pantalla de inicio
+  Promise.race([
+    document.fonts.load('300 24px "IBM Plex Mono"', 'áñ¿').catch(() => {}),
+    new Promise(r => setTimeout(r, 1500))
+  ]);
+
+  // Música: pon tu archivo en la carpeta src con el nombre cancion.mp3
+  const musica = document.getElementById('musica');
+  const pausa = document.getElementById('pausa');
+  const tocar = () => musica.play().catch(() => {}); // si no hay archivo, la carta sigue igual
+  musica.addEventListener('play', () => { pausa.hidden = false; pausa.textContent = 'Pausar'; });
+  musica.addEventListener('pause', () => pausa.textContent = 'Reproducir');
+  musica.addEventListener('error', () => pausa.hidden = true);
+  pausa.addEventListener('click', e => {
+    e.stopPropagation();
+    musica.paused ? tocar() : musica.pause();
+  });
+
+  document.getElementById('inicio').addEventListener('click', e => {
+    e.stopPropagation();
+    e.currentTarget.remove();
+    tocar();
+    empezar();
+  });
+}
+</script>
+</body>
+</html>
